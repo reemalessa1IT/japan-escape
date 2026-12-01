@@ -301,7 +301,7 @@ window.ADDONS = { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, Outpu
 const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.body.appendChild(s); });
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 for (const f of ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js', 'firebase-database-compat.js']) { try { await load(FB + f); } catch (_) {} }
-for (const f of ['js/config.js', 'js/engine.js', 'js/world.js', 'js/net.js', 'js/stages1.js', 'js/stages2.js', 'js/main.js']) await load(f);
+for (const f of ['config.js', 'engine.js', 'world.js', 'net.js', 'stages1.js', 'stages2.js', 'main.js']) await load(f);
 </script>
 </body>
 </html>
