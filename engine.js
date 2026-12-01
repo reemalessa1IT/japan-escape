@@ -243,7 +243,7 @@ const VO = {}; let voLoading = false;
 J.loadVoices = () => {
   if (voLoading || !J.audio.ctx) return; voLoading = true;
   const keys = new Set(Object.values(VMAP).map(v => v.k));
-  keys.forEach(k => { try { fetch('voices/' + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, no) => J.audio.ctx.decodeAudioData(b, ok, no))).then(buf => { if (buf) VO[k] = buf; }).catch(() => {}); } catch (_) {} });
+  keys.forEach(k => { try { fetch(k + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, no) => J.audio.ctx.decodeAudioData(b, ok, no))).then(buf => { if (buf) VO[k] = buf; }).catch(() => {}); } catch (_) {} });
 };
 const vmap = (ja, name) => (ja && (VMAP[ja + '|' + name] || VMAP[ja])) || null;
 let VQ = Promise.resolve(), VQn = 0, VGEN = 0, curSrc = null, lastKey = '';
