@@ -286,6 +286,14 @@ body:has(#sub:not([hidden])) #feed{display:none}
 <div id="final" class="overlay hidden"></div>
 <div id="toasts"></div>
 
+<script>
+/* يعرض أي خطأ تحميل على الشاشة بدل ما تعلق اللعبة */
+(function(){var shown=[];function show(m){if(shown.indexOf(m)>-1)return;shown.push(m);var c=document.getElementById('lobby-card');if(!c)return;c.innerHTML='<h2 class="t">⚠️ خطأ في التحميل</h2><pre dir="ltr" style="white-space:pre-wrap;font-size:13px;background:#fff;border-radius:10px;padding:10px;text-align:left">'+shown.join('\n').replace(/</g,'&lt;')+'</pre><p class="small">صوّري هالشاشة وأرسليها.</p>';}
+window.__showErr=show;
+window.addEventListener('error',function(e){var t=e.target;if(t&&(t.src||t.href))show('ما انفتح: '+(t.src||t.href));else show((e.message||'خطأ')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||''));},true);
+window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&(e.reason.message||e.reason)));});
+setTimeout(function(){if(!window.JE||!window.JE.net)show('الملفات ما اكتمل تحميلها بعد 20 ثانية. الصفحة: '+location.href);},20000);})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -298,7 +306,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 window.THREE = THREE;
 window.ADDONS = { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, OutputPass, RoomEnvironment, Sky };
-const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.body.appendChild(s); });
+const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { window.__showErr && !/gstatic/.test(src) && window.__showErr('ما انفتح الملف: ' + src); rej(new Error(src)); }; document.body.appendChild(s); });
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 for (const f of ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js', 'firebase-database-compat.js']) { try { await load(FB + f); } catch (_) {} }
 for (const f of ['config.js', 'engine.js', 'world.js', 'net.js', 'stages1.js', 'stages2.js', 'main.js']) await load(f);
